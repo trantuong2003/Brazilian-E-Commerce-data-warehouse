@@ -1,0 +1,14 @@
+[2026-02-25T03:29:50.047+0000] {processor.py:161} INFO - Started process (PID=201) to work on /opt/airflow/dags/extract_data.py
+[2026-02-25T03:29:50.051+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/extract_data.py for tasks to queue
+[2026-02-25T03:29:50.057+0000] {logging_mixin.py:188} INFO - [2026-02-25T03:29:50.056+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/extract_data.py
+[2026-02-25T03:29:50.154+0000] {logging_mixin.py:188} INFO - [2026-02-25T03:29:50.135+0000] {dagbag.py:355} ERROR - Failed to import: /opt/airflow/dags/extract_data.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 351, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/extract_data.py", line 8, in <module>
+    from mysql_operator import MySQLOperators # dùng file đã viết trong plugins/mysql_operator.py
+ImportError: cannot import name 'MySQLOperators' from 'mysql_operator' (/opt/airflow/plugins/mysql_operator.py)
+[2026-02-25T03:29:50.158+0000] {processor.py:842} WARNING - No viable dags retrieved from /opt/airflow/dags/extract_data.py
+[2026-02-25T03:29:50.239+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/extract_data.py took 0.208 seconds
